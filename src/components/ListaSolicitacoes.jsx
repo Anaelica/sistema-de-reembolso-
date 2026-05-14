@@ -1,9 +1,12 @@
+import React from "react";
 import ItemSolicitacao from "./ItemSolicitacao";
 import Paginacao from "./Paginacao";
 import { Search } from "lucide-react";
 
 export default function ListaSolicitacoes({ onNovaSolicitacao }) {
-  const solicitacoes = [
+  const [search, setSearch] = React.useState("");
+
+  const [solicitacoes] = React.useState([
     {
       titulo: "Almoço com cliente",
       categoria: "Alimentação",
@@ -39,13 +42,18 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
       data: "05/05/2025",
       status: "Aprovado",
     },
-  ];
+  ]);
+
+  const solicitacoesFiltradas = solicitacoes.filter((item) =>
+    item.titulo.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Reembolsos</h1>
+
           <p className="mt-1 text-gray-500">
             Gerencie suas solicitações de reembolso
           </p>
@@ -68,6 +76,8 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
         <input
           type="text"
           placeholder="Buscar por título..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         />
 
@@ -75,7 +85,7 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
       </div>
 
       <div className="space-y-4">
-        {solicitacoes.map((item, index) => (
+        {solicitacoesFiltradas.map((item, index) => (
           <ItemSolicitacao key={index} {...item} />
         ))}
       </div>
