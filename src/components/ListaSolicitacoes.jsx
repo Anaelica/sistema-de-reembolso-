@@ -61,7 +61,7 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
 
         <button
           onClick={onNovaSolicitacao}
-          className="rounded-xl bg-blue-600 px-5 py-3 font-medium text-white shadow-sm transition hover:bg-blue-700"
+          className="rounded-md bg-blue-600 px-5 py-3 font-medium text-white shadow-sm transition hover:bg-blue-700"
         >
           Nova solicitação
         </button>
@@ -78,7 +78,7 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
           placeholder="Buscar por título..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-2xl border border-gray-200 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         />
 
         {/* TODO: filtrar solicitações pelo título digitado */}

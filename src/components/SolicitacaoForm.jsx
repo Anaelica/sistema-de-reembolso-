@@ -31,7 +31,7 @@ export default function SolicitacaoForm({ onVoltar }) {
             <input
               type="text"
               placeholder="Digite o título da solicitação"
-              className="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-md border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
@@ -43,7 +43,7 @@ export default function SolicitacaoForm({ onVoltar }) {
             <input
               type="number"
               placeholder="0,00"
-              className="w-full rounded-2xl border border-red-400 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-md  border border-red-400 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
             />
 
             <p className="mt-2 text-sm text-red-500">
@@ -56,7 +56,7 @@ export default function SolicitacaoForm({ onVoltar }) {
               Categoria
             </label>
 
-            <select className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+            <select className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
               <option>Alimentação</option>
               <option>Transporte</option>
               <option>Hospedagem</option>
@@ -72,7 +72,7 @@ export default function SolicitacaoForm({ onVoltar }) {
             <textarea
               rows="5"
               placeholder="Descreva os detalhes da solicitação..."
-              className="w-full rounded-2xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-md border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
@@ -81,7 +81,7 @@ export default function SolicitacaoForm({ onVoltar }) {
               Anexar comprovante
             </label>
 
-            <div className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 p-8 text-center transition hover:border-blue-400 hover:bg-blue-50">
+            <div className="flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 bg-gray-50 p-8 text-center transition hover:border-blue-400 hover:bg-blue-50">
               <Upload size={40} className="mb-3 text-gray-400" />
 
               <p className="font-medium text-gray-700">
@@ -95,14 +95,14 @@ export default function SolicitacaoForm({ onVoltar }) {
               {/* TODO: capturar arquivo selecionado e exibir o nome */}
             </div>
 
-            <div className="mt-3 rounded-xl bg-gray-100 p-3 text-sm text-gray-500">
+            <div className="mt-3 rounded-md bg-gray-100 p-3 text-sm text-gray-500">
               Nenhum arquivo selecionado
             </div>
           </div>
 
           <button
             type="button"
-            className="w-full rounded-2xl bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            className="w-full rounded-md bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
             Enviar solicitação
           </button>
