@@ -5,6 +5,7 @@ import ImageFilePreview from "./image-file";
 export default function SolicitacaoForm({ onVoltar }) {
   const [preview, setPreview] = useState(null);
   const [fileName, setFileName] = useState("");
+  const [fileType, setFileType] = useState(""); 
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -90,28 +91,41 @@ export default function SolicitacaoForm({ onVoltar }) {
            <div className="relative overflow-hidden rounded-md border-2 border-dashed border-gray-300 bg-gray-50 transition hover:border-blue-400 hover:bg-blue-50">
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,.pdf"
                 className="absolute inset-0 z-10 cursor-pointer opacity-0"
                 onChange={(e) => {
-                  const file = e.target.files[0];
+                    const file = e.target.files[0];
 
-                  if (file) {
-                    setFileName(file.name);
+                    if (file) {
+                      setFileName(file.name);
+                      setFileType(file.type);
 
-                    const imageUrl = URL.createObjectURL(file);
+                      const fileUrl = URL.createObjectURL(file);
 
-                    setPreview(imageUrl);
-                  }
-                }}
-              />
+                      setPreview(fileUrl);
+                    }
+                  }}
+                />
 
-              {preview ? (
+             {preview ? (
                 <div className="relative h-64 w-full overflow-hidden">
-                  <img
-                    src={preview}
-                    alt="Preview"
-                    className="h-full w-full object-contain"
-                  />
+                  {fileType.includes("image") ? (
+                    <img
+                      src={preview}
+                      alt="Preview"
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <div className="flex h-full flex-col items-center justify-center gap-3 bg-gray-100">
+                      <div className="rounded-full bg-red-100 px-4 py-2 text-sm font-semibold text-red-600">
+                        PDF
+                      </div>
+
+                      <p className="max-w-62.5 text-center text-sm text-gray-600">
+                        {fileName}
+                      </p>
+                    </div>
+                  )}
 
                   <button
                     type="button"
@@ -120,6 +134,7 @@ export default function SolicitacaoForm({ onVoltar }) {
 
                       setPreview(null);
                       setFileName("");
+                      setFileType("");
                     }}
                     className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black"
                   >
@@ -138,7 +153,7 @@ export default function SolicitacaoForm({ onVoltar }) {
                   </p>
 
                   <span className="mt-1 block text-sm text-gray-500">
-                    (JPG, PNG)
+                    (JPG, PNG OU PDF)
                   </span>
                 </div>
               )}
