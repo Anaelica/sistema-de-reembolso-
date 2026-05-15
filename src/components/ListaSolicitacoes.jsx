@@ -1,10 +1,12 @@
 import React from "react";
-import ItemSolicitacao from "./ItemSolicitacao";
-import Paginacao from "./Paginacao";
+import ItemSolicitacao from "./ItemSolicitacao.jsx";
+import Paginacao from "./Paginacao.jsx";
 import { Search } from "lucide-react";
+import Dropdown from "./Drop.jsx";
 
 export default function ListaSolicitacoes({ onNovaSolicitacao }) {
   const [search, setSearch] = React.useState("");
+  const [status, setStatus] = React.useState("");
 
   const [solicitacoes] = React.useState([
     {
@@ -44,9 +46,16 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
     },
   ]);
 
-  const solicitacoesFiltradas = solicitacoes.filter((item) =>
-    item.titulo.toLowerCase().includes(search.toLowerCase())
-  );
+  const solicitacoesFiltradas = solicitacoes.filter((item) => {
+    const matchTitulo = item.titulo
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchStatus =
+      status === "" || item.status === status;
+
+    return matchTitulo && matchStatus;
+  });
 
   return (
     <div className="space-y-6">
@@ -89,6 +98,11 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
           <ItemSolicitacao key={index} {...item} />
         ))}
       </div>
+
+           <Dropdown
+            status={status}
+            setStatus={setStatus}
+          />
 
       <Paginacao />
     </div>

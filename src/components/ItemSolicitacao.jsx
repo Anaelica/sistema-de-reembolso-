@@ -1,5 +1,10 @@
 import { Paperclip } from "lucide-react";
 
+export const statusClasses = {
+  Pendente: "bg-yellow-100 text-yellow-700",
+  Aprovado: "bg-green-100 text-green-700",
+  Recusado: "bg-red-100 text-red-700",
+};
 export default function ItemSolicitacao({
   titulo,
   categoria,
@@ -7,11 +12,6 @@ export default function ItemSolicitacao({
   data,
   status,
 }) {
-  const statusClasses = {
-    Pendente: "bg-yellow-100 text-yellow-700",
-    Aprovado: "bg-green-100 text-green-700",
-    Recusado: "bg-red-100 text-red-700",
-  };
 
   return (
     <div className="rounded-2xl bg-white p-5 shadow-sm transition hover:shadow-md">
