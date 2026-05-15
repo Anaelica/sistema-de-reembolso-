@@ -24,27 +24,6 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
       data: "10/05/2025",
       status: "Aprovado",
     },
-    {
-      titulo: "Hotel evento",
-      categoria: "Hospedagem",
-      valor: "R$ 620,00",
-      data: "08/05/2025",
-      status: "Recusado",
-    },
-    {
-      titulo: "Café reunião",
-      categoria: "Alimentação",
-      valor: "R$ 35,00",
-      data: "06/05/2025",
-      status: "Pendente",
-    },
-    {
-      titulo: "Passagem ônibus",
-      categoria: "Transporte",
-      valor: "R$ 80,00",
-      data: "05/05/2025",
-      status: "Aprovado",
-    },
   ]);
 
   const solicitacoesFiltradas = solicitacoes.filter((item) => {

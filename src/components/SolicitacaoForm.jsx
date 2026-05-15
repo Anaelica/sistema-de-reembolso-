@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { Upload, ArrowLeft } from "lucide-react";
+import ImageFilePreview from "./image-file";
 
 export default function SolicitacaoForm({ onVoltar }) {
+  const [preview, setPreview] = useState(null);
+  const [fileName, setFileName] = useState("");
+
   return (
     <div className="mx-auto max-w-3xl">
       <button
@@ -43,7 +48,7 @@ export default function SolicitacaoForm({ onVoltar }) {
             <input
               type="number"
               placeholder="0,00"
-              className="w-full rounded-md  border border-red-400 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-md border border-red-400 px-4 py-3 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
             />
 
             <p className="mt-2 text-sm text-red-500">
@@ -81,23 +86,69 @@ export default function SolicitacaoForm({ onVoltar }) {
               Anexar comprovante
             </label>
 
-            <div className="flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-gray-300 bg-gray-50 p-8 text-center transition hover:border-blue-400 hover:bg-blue-50">
-              <Upload size={40} className="mb-3 text-gray-400" />
+            {/* Anexando a imagem com Preview e o nome  */}
+           <div className="relative overflow-hidden rounded-md border-2 border-dashed border-gray-300 bg-gray-50 transition hover:border-blue-400 hover:bg-blue-50">
+              <input
+                type="file"
+                accept="image/*"
+                className="absolute inset-0 z-10 cursor-pointer opacity-0"
+                onChange={(e) => {
+                  const file = e.target.files[0];
 
-              <p className="font-medium text-gray-700">
-                Clique ou arraste o arquivo aqui
-              </p>
+                  if (file) {
+                    setFileName(file.name);
 
-              <span className="mt-1 text-sm text-gray-500">
-                (JPG, PNG ou PDF)
-              </span>
+                    const imageUrl = URL.createObjectURL(file);
 
-              {/* TODO: capturar arquivo selecionado e exibir o nome */}
+                    setPreview(imageUrl);
+                  }
+                }}
+              />
+
+              {preview ? (
+                <div className="relative h-64 w-full overflow-hidden">
+                  <img
+                    src={preview}
+                    alt="Preview"
+                    className="h-full w-full object-contain"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+
+                      setPreview(null);
+                      setFileName("");
+                    }}
+                    className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black"
+                  >
+                    ×
+                  </button>
+                </div>
+              ) : (
+                <div className="p-8 text-center">
+                  <Upload
+                    size={40}
+                    className="mx-auto mb-3 text-gray-400"
+                  />
+
+                  <p className="font-medium text-gray-700">
+                    Clique ou arraste o arquivo aqui
+                  </p>
+
+                  <span className="mt-1 block text-sm text-gray-500">
+                    (JPG, PNG)
+                  </span>
+                </div>
+              )}
             </div>
 
-            <div className="mt-3 rounded-md bg-gray-100 p-3 text-sm text-gray-500">
-              Nenhum arquivo selecionado
-            </div>
+            {fileName && (
+              <div className="mt-3 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-800 shadow-sm">
+                {fileName}
+              </div>
+            )}
           </div>
 
           <button
@@ -106,8 +157,6 @@ export default function SolicitacaoForm({ onVoltar }) {
           >
             Enviar solicitação
           </button>
-
-          {/* TODO: salvar nova solicitação no estado global */}
         </form>
       </div>
     </div>
