@@ -2,6 +2,7 @@ import React from "react";
 import ItemSolicitacao from "./ItemSolicitacao.jsx";
 import Paginacao from "./Paginacao.jsx";
 import { Search } from "lucide-react";
+import { Filter } from "lucide-react";
 import Dropdown from "./Drop.jsx";
 
 export default function ListaSolicitacoes({ onNovaSolicitacao }) {
@@ -76,7 +77,7 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
         </button>
       </div>
 
-      <div className="relative">
+      <div className="relative flex gap-3">
         <Search
           size={18}
           className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
@@ -89,6 +90,13 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
           onChange={(e) => setSearch(e.target.value)}
           className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         />
+       {/* <Filter size={18} 
+       
+       /> */}
+       <Dropdown
+        status={status}
+        setStatus={setStatus}
+      />
 
         {/* TODO: filtrar solicitações pelo título digitado */}
       </div>
@@ -99,10 +107,6 @@ export default function ListaSolicitacoes({ onNovaSolicitacao }) {
         ))}
       </div>
 
-           <Dropdown
-            status={status}
-            setStatus={setStatus}
-          />
 
       <Paginacao />
     </div>
